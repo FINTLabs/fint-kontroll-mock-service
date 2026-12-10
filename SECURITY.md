@@ -20,6 +20,9 @@ deployment are deliberately hardened as follows:
   capabilities, and no privilege escalation.
 - The pod does not receive a Kubernetes service-account token because it does
   not call the Kubernetes API.
+- Every third-party GitHub Action in the deployment workflow is pinned to the
+  immutable commit for its reviewed release. Keep the version comment in sync
+  when deliberately updating a pin.
 
 ## Updating dependencies
 
