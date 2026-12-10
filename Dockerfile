@@ -1,12 +1,14 @@
-FROM node:14-alpine
+FROM node:24-alpine
 
-RUN npm install -g @mockoon/cli@2.4.0
-COPY /data/* ./data/
+RUN npm install --global @mockoon/cli@9.10.0 \
+    && npm cache clean --force \
+    && addgroup -S -g 10001 mockoon \
+    && adduser -S -D -H -u 10001 -G mockoon mockoon
 
-RUN adduser --shell /bin/sh --disabled-password --gecos "" mockoon
-RUN chown -R mockoon ./data/FINT.json
+WORKDIR /app
+COPY --chown=mockoon:mockoon data/ ./data/
 USER mockoon
 
 EXPOSE 3000
 
-ENTRYPOINT ["mockoon-cli", "start", "--daemon-off", "--data", "./data/FINT.json", "--container"]
+ENTRYPOINT ["mockoon-cli", "start", "--data", "./data/FINT.json", "--disable-admin-api", "--disable-log-to-file", "--max-request-body-size", "10MB"]
