@@ -11,10 +11,23 @@ spec:
       labels:
         app: fint-kontroll-mock-service
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
       terminationGracePeriodSeconds: 60
       containers:
         - image: ghcr.io/fintlabs/fint-kontroll-mock-service:latest
           name: fint-kontroll-mock-service
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
           resources:
             limits:
               memory: "2048Mi"
